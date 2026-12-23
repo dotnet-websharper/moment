@@ -248,7 +248,7 @@ module Client =
             (fun (v: string) (unit: string) ->
                 let n = match System.Int32.TryParse v with | true, n -> n | _ -> 0
                 let d = Duration(n, unit)
-                sprintf "%s  ·  %d ms  ·  %s" (d.Humanize(true)) (d.AsMilliseconds()) (d.ToISOString()))
+                sprintf "%s  ·  %.0f ms  ·  %s" (d.Humanize(true)) (d.AsMilliseconds()) (d.ToISOString()))
             demDurationValue.View demDurationUnit.View
 
     let private compareOutput =

@@ -48,9 +48,9 @@ module Definition =
         |> WithSourceName "Duration"
         |> ImportDefault "moment-timezone"
         |+> Static [
-            Constructor (T<int>)
+            Constructor (T<float>)
             |> WithInline "$import.duration($0)"
-            Constructor (T<int> * T<string>)
+            Constructor (T<float> * T<string>)
             |> WithInline "$import.duration($0, $1)"
             Constructor (T<string>)
             |> WithInline "$import.duration($0)"
@@ -64,28 +64,28 @@ module Definition =
             "humanize" => T<bool> * !?T<obj> ^-> T<string>
             "humanize" => T<obj> ^-> T<string>
             "milliseconds" => T<unit> ^-> T<int>
-            "asMilliseconds" => T<unit> ^-> T<int>
+            "asMilliseconds" => T<unit> ^-> T<float>
             "seconds" => T<unit> ^-> T<int>
-            "asSeconds" => T<unit> ^-> T<int>
+            "asSeconds" => T<unit> ^-> T<float>
             "minutes" => T<unit> ^-> T<int>
-            "asMinutes" => T<unit> ^-> T<int>
+            "asMinutes" => T<unit> ^-> T<float>
             "hours" => T<unit> ^-> T<int>
-            "asHours" => T<unit> ^-> T<int>
+            "asHours" => T<unit> ^-> T<float>
             "days" => T<unit> ^-> T<int>
-            "asDays" => T<unit> ^-> T<int>
+            "asDays" => T<unit> ^-> T<float>
             "weeks" => T<unit> ^-> T<int>
-            "asWeeks" => T<unit> ^-> T<int>
+            "asWeeks" => T<unit> ^-> T<float>
             "months" => T<unit> ^-> T<int>
-            "asMonths" => T<unit> ^-> T<int>
+            "asMonths" => T<unit> ^-> T<float>
             "years" => T<unit> ^-> T<int>
-            "asYears" => T<unit> ^-> T<int>
-            "add" => T<int> * !?T<string> ^-> TSelf
+            "asYears" => T<unit> ^-> T<float>
+            "add" => T<float> * !?T<string> ^-> TSelf
             "add" => TSelf ^-> TSelf
             "add" => T<obj> ^-> TSelf
-            "subtract" => T<int> * !?T<string> ^-> TSelf
+            "subtract" => T<float> * !?T<string> ^-> TSelf
             "subtract" => TSelf ^-> TSelf
             "subtract" => T<obj> ^-> TSelf
-            "as" => T<string> ^-> T<int>
+            "as" => T<string> ^-> T<float>
             "get" => T<string> ^-> T<int>
             "toJSON" => T<unit> ^-> T<string>
             "toISOString" => T<unit> ^-> T<string>
@@ -140,11 +140,11 @@ module Definition =
         |+> Instance [
             "name" =? T<string>
             "abbrs" =? T<string[]>
-            "untils" =? T<int[]>
+            "untils" =? T<float[]>
             "offsets" =? T<int[]>
-            "abbr" => T<int> ^-> T<string>
-            "utcOffset" => T<int> ^-> T<int>
-            "parse" => T<int> ^-> T<int>
+            "abbr" => T<float> ^-> T<string>
+            "utcOffset" => T<float> ^-> T<int>
+            "parse" => T<float> ^-> T<int>
         ]
 
     let UnpackedBundle =
@@ -189,7 +189,7 @@ module Definition =
             |> WithInline "$import.tz.unpackBase60($0)"
         ]
 
-    let RelaxMoment = MomentT + T<string> + T<int> + T<Date> + T<int[]>
+    let RelaxMoment = MomentT + T<string> + T<float> + T<Date> + T<int[]>
 
     let HTML5ConstantFormats =
         Class "moment.HTML5_FMT"
@@ -238,7 +238,7 @@ module Definition =
             |> WithComment "Parse with multiple format choices (with optional locale and strict parameter)."
             Constructor T<obj>
             |> WithComment "Create a moment by specifying some of the units in an object."
-            Constructor T<int>?timestamp
+            Constructor T<float>?timestamp
             |> WithComment "Create a moment by passing an the number of milliseconds since the Unix Epoch (Jan 1 1970 12AM UTC)."
             Constructor (T<Date>?d)
             |> WithComment "Create a Moment with a pre-existing native Javascript Date object."
@@ -251,12 +251,12 @@ module Definition =
             Constructor (T<System.DateTime>?d)
             |> WithInline "$import($d)"
 
-            "unix" => T<int> ^-> MomentT
+            "unix" => T<float> ^-> MomentT
             |> WithComment "Create a moment from a Unix timestamp (seconds since the Unix Epoch)."
 
             "utc" => T<unit>?d ^-> MomentT
             |> WithComment "Current UTC time."
-            "utc" => T<int>?d ^-> MomentT
+            "utc" => T<float>?d ^-> MomentT
             |> WithComment "Create a moment by passing an the number of milliseconds since the Unix Epoch (Jan 1 1970 12AM UTC) in UTC."
             "utc" => T<int[]>?d ^-> MomentT
             |> WithComment "Create a moment with an array of numbers that mirror the parameters passed to new Date() in UTC."
@@ -327,7 +327,7 @@ module Definition =
             "relativeTimeThreshold" => T<string>?unit * T<int>?limit ^-> MomentT
             "relativeTimeRounding" => T<unit> ^-> T<Function>
             "relativeTimeRounding" => T<Function> ^-> T<unit>
-            "now" =! ( T<unit> ^-> T<int>)
+            "now" =! ( T<unit> ^-> T<float>)
             "normalizeUnits" => T<string> ^-> T<string>
             "invalid" => T<unit> ^-> MomentT
             "invalid" => T<obj> ^-> MomentT
@@ -392,19 +392,19 @@ module Definition =
             "clone" => T<unit> ^-> MomentT
             |> WithComment "Clones the Moment instance."
 
-            "add" => T<string> * T<int> ^-> MomentT
+            "add" => T<string> * T<float> ^-> MomentT
             |> ObsoleteWithMessage "Deprecated in 2.8.0. Please use Add(number, period) instead."
             |> WithComment "Mutates the original moment by adding time."
-            "add" => T<int> * T<string> ^-> MomentT
+            "add" => T<float> * T<string> ^-> MomentT
             |> WithComment "Mutates the original moment by adding time."
             "add" => Duration ^-> MomentT
             |> WithComment "Mutates the original moment by adding time."
             "add" => T<obj> ^-> MomentT
             |> WithComment "Mutates the original moment by adding time."
-            "subtract" => T<string> * T<int> ^-> MomentT
+            "subtract" => T<string> * T<float> ^-> MomentT
             |> ObsoleteWithMessage "Deprecated in 2.8.0. Please use Subtract(number, period) instead."
             |> WithComment "Mutates the original moment by subtracting time."
-            "subtract" => T<int> * T<string> ^-> MomentT
+            "subtract" => T<float> * T<string> ^-> MomentT
             |> WithComment "Mutates the original moment by subtracting time."
             "subtract" => Duration ^-> MomentT
             |> WithComment "Mutates the original moment by subtracting time."
@@ -437,11 +437,11 @@ module Definition =
             "calendar" => RelaxMoment?referenceTime ^-> T<string>
             "calendar" => RelaxMoment?referenceTime * T<obj> ^-> T<string>
             "calendar" => T<obj> ^-> T<string>
-            "diff" => RelaxMoment ^-> T<int>
+            "diff" => RelaxMoment ^-> T<float>
             "diff" => RelaxMoment * T<string>?unit ^-> T<int>
             "diff" => RelaxMoment * T<string>?unit * T<bool>?dontRound ^-> T<float>
-            "valueOf" => T<unit> ^-> T<int>
-            "unix" => T<unit> ^-> T<int>
+            "valueOf" => T<unit> ^-> T<float>
+            "unix" => T<unit> ^-> T<float>
             "daysInMonth" => T<unit> ^-> T<int>
             "toDate" => T<unit> ^-> T<Date>
             "toArray" => T<unit> ^-> T<int[]>
